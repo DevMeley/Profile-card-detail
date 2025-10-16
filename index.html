@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Profile Card</title>
+  </head>
+  <body>
+    <article data-testid="test-profile-card">
+      <header class="">
+        <figure data-testid="test-user-avatar">
+          <img
+            src="profile-image.JPG"
+            alt="User avatar, a professional headshot"
+          />
+        </figure>
+        <div class="about">
+          <h2 data-testid="test-user-name" aria-label="User name">Ayantola Monsurat</h2>
+          <p data-testid="test-user-bio">
+            Passionate software developer with experience in web development, 
+            backend engineering, and cloud computing.
+          </p>
+          <p data-testid="test-user-time"></p>
+          <nav data-testid="test-user-social-links">
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="test-user-social-twitter"
+              >Twitter</a
+            >
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="test-user-social-linkedin"
+              >LinkedIn</a
+            >
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="test-user-social-github"
+              >GitHub</a
+            >
+          </nav>
+        </div>
+      </header>
+      <div class="content">
+        <section data-testid="test-user-hobbies">
+          <h3>Hobbies</h3>
+          <ul>
+            <li>Coding</li>
+            <li>Hiking</li>
+            <li>Photography</li>
+            <li>Reading</li>
+          </ul>
+        </section>
+        <section data-testid="test-user-dislikes">
+          <h3>Dislikes</h3>
+          <ul>
+            <li>Crowded places</li>
+            <li>Late meetings</li>
+            <li>Cluttered code</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <script>
+      function updateTime() {
+        const timeElement = document.querySelector(
+          '[data-testid="test-user-time"]'
+        );
+        timeElement.textContent = `Current time: ${Date.now()} milliseconds`;
+      }
+      updateTime();
+      setInterval(updateTime, 1000);
+    </script>
+  </body>
+</html>
