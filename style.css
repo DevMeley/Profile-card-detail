@@ -1,167 +1,144 @@
- :root {
-      --primary-color: #1a73e8;
-      --background-color: #f8f9fa;
-      --text-color: #202124;
-      --card-bg: #ffffff;
-      --border-radius: 8px;
-    }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+article[data-testid="test-profile-card"] {
+  background: rgba(255, 255, 255, 0.384);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background-image: linear-gradient(to right, purple, pink, purple);
-      color: var(--text-color);
-      line-height: 1.6;
-      padding: 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
 
-    article[data-testid="test-profile-card"] {
-      background: rgba(255, 255, 255, 0.384);
-      backdrop-filter: blur(10px);
-      border-radius: var(--border-radius);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      max-width: 600px;
-      width: 100%;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 60px;
-    }
+h2[data-testid="test-user-name"] {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+}
 
-    .about {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-    }
+p[data-testid="test-user-bio"] {
+  font-size: 1rem;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
 
-    h2[data-testid="test-user-name"] {
-      font-size: 1.8rem;
-      color: var(--primary-color);
-    }
+p[data-testid="test-user-time"] {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+}
 
-    p[data-testid="test-user-bio"] {
-      font-size: 1rem;
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto;
-      overflow-wrap: break-word;
-    }
+figure[data-testid="test-user-avatar"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
 
-    p[data-testid="test-user-time"] {
-      font-size: 0.9rem;
-      color: #666;
-      text-align: center;
-    }
+figure img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-color);
+}
 
-    figure[data-testid="test-user-avatar"] {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
+figcaption {
+  font-size: 0.9rem;
+  color: #666;
+}
 
-    figure img {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--primary-color);
-    }
+.socials[data-testid="test-user-social-links"] {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
 
-    figcaption {
-      font-size: 0.9rem;
-      color: #666;
-    }
+.socials a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
 
-    nav[data-testid="test-user-social-links"] {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-    }
+.socials a:hover,
+.socials a:focus {
+  outline: 2px solid var(--primary-color);
+}
 
-    nav a {
-      color: var(--primary-color);
-      text-decoration: none;
-      font-weight: bold;
-      padding: 8px 12px;
-      border: 1px solid var(--primary-color);
-      border-radius: 4px;
-      transition: background-color 0.2s;
-    }
+section[data-testid="test-user-hobbies"],
+section[data-testid="test-user-dislikes"] {
+  margin-top: 20px;
+}
 
-    nav a:hover, nav a:focus {
-      outline: 2px solid var(--primary-color);
-    }
+section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
 
-    section[data-testid="test-user-hobbies"],
-    section[data-testid="test-user-dislikes"] {
-      margin-top: 20px;
-    }
+.content ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
 
-    section h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: var(--primary-color);
-    }
+.content li {
+  background-color: #f1f3f4;
+  padding: 10px;
+  border-radius: 4px;
+  text-align: center;
+}
 
-    ul {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    }
+@media (min-width: 768px) {
+  article[data-testid="test-profile-card"] {
+    flex-direction: row;
+    align-items: flex-start;
+  }
 
-    li {
-      background-color: #f1f3f4;
-      padding: 10px;
-      border-radius: 4px;
-      text-align: center;
-    }
+  figure[data-testid="test-user-avatar"] {
+    flex: 0 0 200px;
+  }
 
-    @media (min-width: 768px) {
-      article[data-testid="test-profile-card"] {
-        flex-direction: row;
-        align-items: flex-start;
-      }
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
 
-      figure[data-testid="test-user-avatar"] {
-        flex: 0 0 200px;
-      }
+@media (max-width: 480px) {
+  article[data-testid="test-profile-card"] {
+    padding: 15px;
+  }
 
-      .content {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-    }
+  h2[data-testid="test-user-name"] {
+    font-size: 1.5rem;
+  }
 
-    @media (max-width: 480px) {
-      article[data-testid="test-profile-card"] {
-        padding: 15px;
-      }
+  figure img {
+    width: 120px;
+    height: 120px;
+  }
 
-      h2[data-testid="test-user-name"] {
-        font-size: 1.5rem;
-      }
-
-      figure img {
-        width: 120px;
-        height: 120px;
-      }
-
-      nav[data-testid="test-user-social-links"] {
-        flex-direction: column;
-        align-items: center;
-      }
-    }
+  .socials[data-testid="test-user-social-links"] {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+}

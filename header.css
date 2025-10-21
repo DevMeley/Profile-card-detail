@@ -1,0 +1,48 @@
+header {
+  nav.site-nav {
+    background: rgba(255, 255, 255, 0.384);
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    padding-left: 154px;
+    padding-right: 154px;
+  }
+
+  nav.site-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  nav.site-nav a {
+    color: var(--primary-color);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: 0.2s;
+  }
+
+  nav.site-nav a:hover,
+  nav.site-nav a:focus {
+    background-color: var(--primary-color);
+    color: white;
+  }
+}
+
+@media (max-width: 480px) {
+    header {
+  nav.site-nav {
+    padding: 8px;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 12px;
+  }
+
+  nav.site-nav a {
+    padding: 4px 8px;
+  }
+
+ 
+}
+}

@@ -1,0 +1,27 @@
+:root {
+  --primary-color: #1a73e8;
+  --background-color: #f8f9fa;
+  --text-color: #202124;
+  --card-bg: #ffffff;
+  --border-radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--background-color);
+  background-image: linear-gradient(to right, purple, pink, purple);
+  color: var(--text-color);
+  line-height: 1.6;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
